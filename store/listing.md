@@ -53,7 +53,7 @@ Notice: unofficial, not affiliated with X Corp. It relies on X's page structure 
 - リモートコードは使用しない。
 
 ## プライバシーポリシーURL
-https://github.com/yamaguchidesign/one-post/blob/main/PRIVACY.md
+https://raw.githubusercontent.com/yamaguchidesign/one-post/main/PRIVACY.md（github.com/blob は Google のチェックで 503 になり提出を断られたので raw にした 2026-12-03）
 
 ## 単一目的の説明
 X(Twitter)のタイムラインを1投稿ずつ表示し、スクロールを抑制して見すぎを防ぐこと。
