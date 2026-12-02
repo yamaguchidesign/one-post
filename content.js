@@ -263,7 +263,7 @@
     if (!current || !current.isConnected) return;
     const r = current.getBoundingClientRect();
     const vh = window.innerHeight;
-    const maxDown = Math.max(0, r.bottom - vh + 16); // 投稿の下端が見えるところまで
+    const maxDown = Math.max(0, r.bottom - vh + 56); // 投稿の下端が、下中央の操作ヒントより上に見えるところまで
     const maxUp = Math.max(0, anchorY() - r.top); // 投稿の上端が基準位置に戻るところまで
     if (!maxDown && !maxUp) return;
     const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? vh : 1;
