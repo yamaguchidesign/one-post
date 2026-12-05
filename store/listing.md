@@ -1,15 +1,15 @@
 # Chrome ウェブストア掲載文（コピペ用）
 
-## 名前
-One Post – Calm X Timeline
+## 名前（75字以内）※manifestのnameと同じ
+One Post - X(Twitter)を1投稿ずつ表示・無限スクロール防止
 
 ## 概要（132文字以内）※manifestのdescriptionと同じ
-Show X (Twitter) one post at a time. Scrolling is disabled; use ↑↓ keys to move. Curb doomscrolling. / Xを1投稿ずつ表示、↑↓←→キーだけで移動。
+Xを1投稿ずつ表示し、スクロールを無効に。↑↓←→キーで次の投稿へ。無限スクロール・見すぎを防ぐ。Twitter対応。
 
 ## 詳細な説明（日本語）
-X（旧Twitter）のホームと検索結果を1投稿ずつ表示する拡張機能です。
+X（Twitter）の無限スクロールを止めて、ホームと検索結果を1投稿ずつ表示する拡張機能です。Xのスクロールが止まらない、ドゥームスクロールをやめたい、という人のための小さな道具です。
 
-スクロールは無効になり、↑↓←→キーでだけ次の投稿へ進めます。スクロールで次々に新しい刺激が出てくると、ついだらだら見続けてしまう。それを防ぐための小さな道具です。
+スクロールは無効になり、↑↓←→キーでだけ次の投稿へ進めます。スクロールで次々に新しい投稿が出てくると、ついだらだら見続けてしまう。それを防ぎます。
 
 【できること】
 ・ホームのタイムラインと検索結果の投稿（話題・最新タブ）を1件だけ表示。↑↓←→キーで前後の投稿へ切り替え
@@ -26,12 +26,12 @@ X（旧Twitter）のホームと検索結果を1投稿ずつ表示する拡張�
 X Corp. とは無関係の非公式ツールです。Xの画面構造に依存して動くため、Xの仕様変更で動かなくなることがあります。
 
 ## Detailed description (English)
-Shows your X (Twitter) home timeline and search results one post at a time.
+Stops infinite scrolling on X (Twitter) and shows your home timeline and search results one post at a time. A small tool to break the doomscrolling habit.
 
-Scrolling is disabled; you move to the next post only with the ↑ ↓ ← → keys. A small tool to break the doomscrolling habit.
+Scrolling is disabled; you move to the next post only with the ↑ ↓ ← → keys.
 
 Features:
-- One post on screen at a time on Home and in search results (Top / Latest tabs); ↑ / ↓ switch posts
+- One post on screen at a time on Home and in search results (Top / Latest tabs); ↑ ↓ ← → switch posts
 - Mouse wheel, trackpad, Space, PageUp/PageDown and j/k scrolling are disabled
 - Posts taller than the window can be scrolled inside that post only
 - The compose box stays pinned; the right sidebar scrolls on its own
