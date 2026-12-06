@@ -10,8 +10,8 @@ html.op-active::-webkit-scrollbar {
 }
 
 /* タイムライン内の「今見ている1件」以外は見えなくする。
-   投稿が1件も無いとき（空・読み込み失敗）は op-empty で何も隠さない */
-html.op-active:not(.op-empty) [data-testid="primaryColumn"] [data-testid="cellInnerDiv"]:not([data-op-focus]) {
+   投稿が1件も無いとき（空・読み込み失敗）は op-empty で、今の1件がまだ決まっていないときは op-ready が無いので、何も隠さない */
+html.op-active.op-ready:not(.op-empty) [data-testid="primaryColumn"] [data-testid="cellInnerDiv"]:not([data-op-focus]) {
   visibility: hidden !important;
 }
 

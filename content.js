@@ -54,7 +54,7 @@
     current = null;
     expectTop = null;
     if (!on) {
-      root.classList.remove("op-empty");
+      root.classList.remove("op-empty", "op-ready");
       document.querySelectorAll("[data-op-focus]").forEach((c) => c.removeAttribute("data-op-focus"));
       if (hud) hud.style.display = "none";
     }
@@ -156,6 +156,8 @@
       if (c !== cell) c.removeAttribute("data-op-focus");
     });
     if (cell && !cell.hasAttribute("data-op-focus")) cell.setAttribute("data-op-focus", "");
+    // 印を付けた投稿があるときだけ他を隠す（入力欄にフォーカスが残って印を付けられないと、画面が真っ白になるため）
+    root.classList.toggle("op-ready", !!cell);
   };
 
   // 見えていない投稿の動画が裏で再生され続けないようにする
@@ -223,6 +225,8 @@
     selfScrollBy(600);
     let tries = 0;
     const poll = () => {
+      // 待っている間に↑で戻った・ページが変わった等で今の投稿が変わったら、読み込み待ちをやめる
+      if (current !== base || !active) { loading = false; return; }
       tries += 1;
       const l2 = getArticles();
       const i = l2.indexOf(base);
@@ -436,6 +440,7 @@
   const start = () => {
     new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
     window.addEventListener("popstate", schedule); // 戻る/進むでのページ切り替えにも反応
+    window.addEventListener("focusout", schedule); // 入力欄から抜けたら、止めていた追従を再開する
     window.addEventListener("resize", () => {
       // 画面サイズや拡大率が変わったら、覚えていた位置を捨てて測り直す
       headerCache = null;
