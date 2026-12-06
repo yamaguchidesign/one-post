@@ -1,7 +1,7 @@
 # Chrome ウェブストア掲載文（コピペ用）
 
 ## 名前（75字以内）※manifestのnameと同じ
-One Post - X(Twitter)を1投稿ずつ表示・無限スクロール防止
+One Post - X(Twitter)を1投稿ずつ表示・無限スクロール防止 | Calm X
 
 ## 概要（132文字以内）※manifestのdescriptionと同じ
 Xを1投稿ずつ表示し、スクロールを無効に。↑↓←→キーで次の投稿へ。無限スクロール・見すぎを防ぐ。Twitter対応。

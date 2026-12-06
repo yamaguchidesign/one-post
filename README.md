@@ -1,4 +1,4 @@
-# One Post - X(Twitter)を1投稿ずつ表示・無限スクロール防止
+# One Post - X(Twitter)を1投稿ずつ表示・無限スクロール防止 | Calm X
 
 <img src="icons/icon128.png" width="64" alt="One Post">
 
