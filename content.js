@@ -41,7 +41,8 @@
   };
   // 投稿画面・画像ビューアなどはURLが変わるが、背景はホームのまま。機能の状態を保つ。
   const isModalPath = (p) =>
-    /^\/compose\//.test(p) || /\/(photo|video)\/\d+$/.test(p) || /^\/i\/flow\//.test(p);
+    /^\/compose\//.test(p) || /\/(photo|video)\/\d+$/.test(p) || /^\/i\/flow\//.test(p) ||
+    p === "/i/keyboard_shortcuts" || p === "/i/display";
 
   let active = false;
   const applyActive = () => {
@@ -170,6 +171,19 @@
     });
   };
 
+  // Xの自動再生はDOMを変えずに始まるので、再生が始まった瞬間にも見張る
+  document.addEventListener(
+    "play",
+    (e) => {
+      const v = e.target;
+      if (!active || !(v instanceof HTMLMediaElement)) return;
+      const col = document.querySelector('[data-testid="primaryColumn"]');
+      const keep = cellOf(current);
+      if (col && keep && col.contains(v) && !keep.contains(v)) v.pause();
+    },
+    true
+  );
+
   // 投稿の上端を基準位置にそろえる（アニメーションなしで即座に）
   const scrollToCurrent = () => {
     if (!current) return;
@@ -180,6 +194,8 @@
   // キーボード・スクリーンリーダーの位置も、今の投稿に合わせる
   const focusCurrent = () => {
     if (!current || isTyping(document.activeElement)) return;
+    // メニュー・ダイアログを操作している間は、そちらのフォーカスを奪わない
+    if (inOverlay(document.activeElement) || document.querySelector('[role="dialog"][aria-modal="true"]')) return;
     if (current.tabIndex >= 0 && document.activeElement !== current) {
       try { current.focus({ preventScroll: true }); } catch (_) { /* 何もしない */ }
     }
@@ -280,7 +296,9 @@
   window.addEventListener(
     "touchmove",
     (e) => {
-      if (!active || shouldPass(e) || scrollableAncestor(e.target, "y")) return;
+      // 2本指（ピンチでの拡大）と、止められない動き（ブラウザが既にスクロール中）は通す
+      if (!active || e.touches.length > 1 || !e.cancelable) return;
+      if (shouldPass(e) || scrollableAncestor(e.target, "y")) return;
       e.preventDefault();
       e.stopPropagation();
     },
