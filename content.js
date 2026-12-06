@@ -1,4 +1,4 @@
-// One Post: X(Twitter)を1投稿ずつ、↑↓キーだけで見るための content script
+// One Post: X(Twitter)を1投稿ずつ、↑↓←→キーだけで見るための content script
 (() => {
   "use strict";
 
@@ -80,14 +80,12 @@
     'button, a[href], video, audio, summary, input, select, textarea, [role="button"], [role="link"], [role="slider"], [role="menuitem"], [role="tab"], [role="checkbox"], [role="switch"], [role="option"], [role="textbox"], [tabindex="0"]:not(article)';
   const isInteractive = (el) => !!el?.closest?.(INTERACTIVE);
 
-  // 中でスクロールできる要素（横スクロールの画像列・コードブロック等）か
-  const scrollableAncestor = (el, axis) => {
+  // 縦に中でスクロールできる要素（コードブロック・長い引用など）の中か
+  const scrollableAncestorY = (el) => {
     const col = document.querySelector('[data-testid="primaryColumn"]');
     for (let e = el; e && e !== col && e !== document.body; e = e.parentElement) {
       const cs = getComputedStyle(e);
-      if (axis === "y") {
-        if (/(auto|scroll)/.test(cs.overflowY) && e.scrollHeight > e.clientHeight + 1) return true;
-      } else if (/(auto|scroll)/.test(cs.overflowX) && e.scrollWidth > e.clientWidth + 1) return true;
+      if (/(auto|scroll)/.test(cs.overflowY) && e.scrollHeight > e.clientHeight + 1) return true;
     }
     return false;
   };
@@ -266,18 +264,12 @@
     isTyping(e.target) ||
     !!e.target.closest?.("[data-op-sidebar], [data-op-compose]");
 
-  const blockScroll = (e) => {
-    if (!active || shouldPass(e)) return;
-    e.preventDefault();
-    e.stopPropagation();
-  };
-
   // 画面に収まらない投稿だけは、ホイール／トラックパッドでその投稿の範囲内に限って動かせる
   const onWheel = (e) => {
     if (!active) return;
     if (e.ctrlKey) return; // ピンチ・Ctrl+ホイールの拡大縮小は止めない
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // 横方向（横スワイプ・横スクロール）は止めない
-    if (shouldPass(e) || scrollableAncestor(e.target, "y")) return;
+    if (shouldPass(e) || scrollableAncestorY(e.target)) return;
     e.preventDefault();
     e.stopPropagation();
     if (!current || !current.isConnected) return;
@@ -298,7 +290,7 @@
     (e) => {
       // 2本指（ピンチでの拡大）と、止められない動き（ブラウザが既にスクロール中）は通す
       if (!active || e.touches.length > 1 || !e.cancelable) return;
-      if (shouldPass(e) || scrollableAncestor(e.target, "y")) return;
+      if (shouldPass(e) || scrollableAncestorY(e.target)) return;
       e.preventDefault();
       e.stopPropagation();
     },
