@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "One Post – Calm X (Twitter) Timeline, One Post at a Time",
+    "description": "Extension name (max 75 characters)"
+  },
+  "extDescription": {
+    "message": "Show X (Twitter) one post at a time. Scrolling is off; use ↑ ↓ ← → to move. Stops infinite scroll and doomscrolling.",
+    "description": "Extension summary (max 132 characters)"
+  },
+  "hudHint": {
+    "message": "Use ↑ ↓ ← → to move between posts",
+    "description": "Small hint shown on the page"
+  }
+}

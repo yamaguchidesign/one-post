@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "One Post - X(Twitter)を1投稿ずつ表示・無限スクロール防止 | Calm X",
+    "description": "拡張機能の名前（75字以内）"
+  },
+  "extDescription": {
+    "message": "Xを1投稿ずつ表示し、スクロールを無効に。↑↓←→キーで次の投稿へ。無限スクロール・見すぎを防ぐ。Twitter対応。",
+    "description": "拡張機能の概要（132字以内）"
+  },
+  "hudHint": {
+    "message": "↑ ↓ ← → で投稿を移動",
+    "description": "画面に出す小さな操作ヒント"
+  }
+}

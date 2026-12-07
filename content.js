@@ -211,7 +211,7 @@
     if (!hud) {
       hud = document.createElement("div");
       hud.id = "op-hud";
-      hud.textContent = "↑ ↓ ← → で投稿を移動";
+      hud.textContent = chrome.i18n.getMessage("hudHint") || "↑ ↓ ← →";
       (document.body || root).appendChild(hud);
     }
     hud.style.display = active && current ? "" : "none";

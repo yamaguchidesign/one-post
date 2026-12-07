@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "One Post - X(Twitter)を1投稿ずつ表示・無限スクロール防止 | Calm X",
+  "name": "__MSG_extName__",
+  "default_locale": "en",
   "version": "1.0.6",
-  "description": "Xを1投稿ずつ表示し、スクロールを無効に。↑↓←→キーで次の投稿へ。無限スクロール・見すぎを防ぐ。Twitter対応。",
+  "description": "__MSG_extDescription__",
   "content_scripts": [
     {
       "matches": [

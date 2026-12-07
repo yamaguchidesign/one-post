@@ -1,9 +1,9 @@
 # Chrome ウェブストア掲載文（コピペ用）
 
-## 名前（75字以内）※manifestのnameと同じ
+## 名前（75字以内）※_locales/ja/messages.json の extName と同じ（manifest は __MSG_extName__ 経由。英語は _locales/en）
 One Post - X(Twitter)を1投稿ずつ表示・無限スクロール防止 | Calm X
 
-## 概要（132文字以内）※manifestのdescriptionと同じ
+## 概要（132文字以内）※_locales/ja/messages.json の extDescription と同じ（英語は _locales/en）
 Xを1投稿ずつ表示し、スクロールを無効に。↑↓←→キーで次の投稿へ。無限スクロール・見すぎを防ぐ。Twitter対応。
 
 ## 詳細な説明（日本語）
