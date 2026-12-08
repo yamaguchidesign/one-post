@@ -25,21 +25,33 @@ X（Twitter）の無限スクロールを止めて、ホームと検索結果を
 【ご注意】
 X Corp. とは無関係の非公式ツールです。Xの画面構造に依存して動くため、Xの仕様変更で動かなくなることがあります。
 
-## Detailed description (English)
-Stops infinite scrolling on X (Twitter) and shows your home timeline and search results one post at a time. A small tool to break the doomscrolling habit.
+## English listing（_locales/en と同じ名前・概要。詳細説明はストア管理画面の English 欄に貼る）
 
-Scrolling is disabled; you move to the next post only with the ↑ ↓ ← → keys.
+### Name (max 75)
+One Post – Calm X (Twitter) Timeline, One Post at a Time
 
-Features:
-- One post on screen at a time on Home and in search results (Top / Latest tabs); ↑ ↓ ← → switch posts
-- Mouse wheel, trackpad, Space, PageUp/PageDown and j/k scrolling are disabled
-- Posts taller than the window can be scrolled inside that post only
-- The compose box stays pinned; the right sidebar scrolls on its own
-- Off everywhere else (search People / Media / Lists tabs, profile, notifications, bookmarks, likes, post detail), where everything shows normally
+### Summary (max 132)
+Show X (Twitter) one post at a time. Scrolling is off; use ↑ ↓ ← → to move. Stops infinite scroll and doomscrolling.
 
-Privacy: collects no data and makes no network requests. Everything runs locally in your browser.
+### Detailed description (English)
+One Post stops infinite scrolling on X (Twitter) and shows your Home timeline and search results one post at a time. It is a small tool for breaking the doomscrolling habit.
 
-Notice: unofficial, not affiliated with X Corp. It relies on X's page structure and may break when X changes it.
+Scrolling is turned off. You move to the next post only with the ↑ ↓ ← → keys, so new posts stop streaming in while you keep scrolling.
+
+What it does
+- Shows one post at a time on Home and in search results (Top and Latest tabs). ↑ ↓ ← → switch posts; the next post always appears in the same place.
+- Turns off mouse wheel, trackpad, Space, PageUp/PageDown and j/k scrolling.
+- Lets you scroll inside a post that is taller than the window, within that post only.
+- Keeps the compose box pinned at the top; the right sidebar scrolls on its own.
+- Stays off everywhere else (search People / Media / Lists tabs, profiles, notifications, bookmarks, likes, post detail), so those pages show normally.
+- Does not take over Space or the arrow keys while you are typing or using buttons and videos.
+
+Privacy
+Collects no data and makes no network requests. Everything runs locally in your browser.
+
+Notes
+- Desktop Chrome only. Touch-only devices are not supported.
+- Unofficial; not affiliated with X Corp. It relies on X's page structure and may stop working when X changes it.
 
 ## カテゴリ
 生産性（Productivity）
