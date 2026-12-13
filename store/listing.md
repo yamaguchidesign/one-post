@@ -9,15 +9,15 @@ Xを1投稿ずつ表示し、スクロールを無効に。↑↓←→キーで
 ## 詳細な説明（日本語）
 X（Twitter）の無限スクロールを止めて、ホームと検索結果を1投稿ずつ表示する拡張機能です。Xのスクロールが止まらない、ドゥームスクロールをやめたい、という人のための小さな道具です。
 
-スクロールは無効になり、↑↓←→キーでだけ次の投稿へ進めます。スクロールで次々に新しい投稿が出てくると、ついだらだら見続けてしまう。Twitter の見すぎ・スマホ依存を防ぎます。
+スクロールは無効になり、↑↓←→キーでだけ次の投稿へ進めます。スクロールで次々に新しい投稿が出てくると、ついだらだら見続けてしまう。Twitter の見すぎ・だらだら閲覧を防ぎます。
 
 【できること】
 ・ホームのタイムラインと検索結果の投稿（話題・最新タブ）を1件だけ表示。↑↓←→キーで前後の投稿へ切り替え
-・ホイール／トラックパッド／スペース／PageUp・PageDown／j・k でのスクロールを無効化
+・ホイール／トラックパッド／スペース／PageUp・PageDown／Home・End／j・k／. でのスクロールを無効化
 ・画面に収まらない長い投稿は、その投稿の中だけスクロール可能
 ・投稿フォームは上に固定、右のサイドバーは単独でスクロール可能
 ・それ以外（検索のアカウント・メディア・リストタブ、プロフィール・通知・ブックマーク・いいね・投稿の詳細）ではオフ。ふつうに全部表示
-・ボタン・動画・文字入力の上では、Space や矢印キーを奪わない
+・文字入力・メニュー・ダイアログの中では、キーを奪わない。動画やスライダーの上では矢印キーも奪わず、ボタン・リンクの上では Space などを奪わない
 
 【プライバシー】
 利用者の情報を一切収集せず、通信もしません。動作はすべてブラウザの中で完結します。
@@ -40,17 +40,18 @@ Scrolling is turned off. You move to the next post only with the ↑ ↓ ← →
 
 What it does
 - Shows one post at a time on Home and in search results (Top and Latest tabs). ↑ ↓ ← → switch posts; the next post always appears in the same place.
-- Turns off mouse wheel, trackpad, Space, PageUp/PageDown and j/k scrolling.
+- Turns off mouse wheel, trackpad, Space, PageUp/PageDown, Home/End, j/k and . scrolling.
 - Lets you scroll inside a post that is taller than the window, within that post only.
 - Keeps the compose box pinned at the top; the right sidebar scrolls on its own.
 - Stays off everywhere else (search People / Media / Lists tabs, profiles, notifications, bookmarks, likes, post detail), so those pages show normally.
-- Does not take over Space or the arrow keys while you are typing or using buttons and videos.
+- Leaves the keys alone while you type or use menus and dialogs. On videos and sliders it also keeps the arrow keys; on buttons and links it keeps Space and the other scroll keys.
 
 Privacy
 Collects no data and makes no network requests. Everything runs locally in your browser.
 
 Notes
 - Desktop Chrome only. Touch-only devices are not supported.
+- After turning the extension off or updating it, reload any open X tab (the tab is released automatically, but a reload is the safe way).
 - Unofficial; not affiliated with X Corp. It relies on X's page structure and may stop working when X changes it.
 
 ## カテゴリ

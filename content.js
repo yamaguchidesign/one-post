@@ -4,6 +4,29 @@
 
   const root = document.documentElement;
 
+  // 拡張が更新・無効化・削除されると、開いたままのタブには古いこのスクリプトが残る。
+  // そのままだとCSSは消えるのにホイール・キーだけ止め続けて、スクロールできないタブになる。
+  // 拡張の接続が切れたら、止めていたものをすべて外して何もしなくなる。
+  let dead = false;
+  let domObs = null; // start() で作る MutationObserver
+  const gone = () => {
+    if (dead) return true;
+    let alive = false;
+    try { alive = !!chrome.runtime?.id; } catch (_) { alive = false; }
+    if (alive) return false;
+    dead = true;
+    root.classList.remove("op-active", "op-ready", "op-empty");
+    document.querySelectorAll("[data-op-focus], [data-op-sidebar], [data-op-compose]").forEach((c) => {
+      c.removeAttribute("data-op-focus");
+      c.removeAttribute("data-op-sidebar");
+      c.removeAttribute("data-op-compose");
+    });
+    document.getElementById("op-hud")?.remove();
+    domObs?.disconnect();
+    resizeObs.disconnect();
+    return true;
+  };
+
   let current = null; // 今見ている article 要素
   let hud = null;
   let expectTop = null; // 今の投稿があるべき画面上のY（Xの差し込みでずれたら戻す）
@@ -174,7 +197,7 @@
     "play",
     (e) => {
       const v = e.target;
-      if (!active || !(v instanceof HTMLMediaElement)) return;
+      if (gone() || !active || !(v instanceof HTMLMediaElement)) return;
       const col = document.querySelector('[data-testid="primaryColumn"]');
       const keep = cellOf(current);
       if (col && keep && col.contains(v) && !keep.contains(v)) v.pause();
@@ -266,7 +289,7 @@
 
   // 画面に収まらない投稿だけは、ホイール／トラックパッドでその投稿の範囲内に限って動かせる
   const onWheel = (e) => {
-    if (!active) return;
+    if (gone() || !active) return;
     if (e.ctrlKey) return; // ピンチ・Ctrl+ホイールの拡大縮小は止めない
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // 横方向（横スワイプ・横スクロール）は止めない
     if (shouldPass(e) || scrollableAncestorY(e.target)) return;
@@ -289,7 +312,7 @@
     "touchmove",
     (e) => {
       // 2本指（ピンチでの拡大）と、止められない動き（ブラウザが既にスクロール中）は通す
-      if (!active || e.touches.length > 1 || !e.cancelable) return;
+      if (gone() || !active || e.touches.length > 1 || !e.cancelable) return;
       if (shouldPass(e) || scrollableAncestorY(e.target)) return;
       e.preventDefault();
       e.stopPropagation();
@@ -303,7 +326,7 @@
   window.addEventListener(
     "keydown",
     (e) => {
-      if (!active || e.isComposing) return;
+      if (gone() || !active || e.isComposing) return;
       if (editingNow() || isTyping(e.target) || inOverlay(e.target) || document.querySelector('[role="dialog"][aria-modal="true"]')) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
 
@@ -337,7 +360,7 @@
     "scroll",
     () => {
       const y = window.scrollY;
-      if (active && y === 0 && prevY > 200 && performance.now() - lastSelfScroll > 150) {
+      if (!gone() && active && y === 0 && prevY > 200 && performance.now() - lastSelfScroll > 150) {
         current = null;
         expectTop = null;
         schedule();
@@ -406,6 +429,7 @@
 
   const sync = () => {
     pending = false;
+    if (gone()) return;
     applyActive();
     if (!active) return;
     // 入力中は何も動かさない（カーソル位置・フォーカス・スクロールに触れない）。終わったら追従を再開する
@@ -448,7 +472,8 @@
   };
 
   const start = () => {
-    new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+    domObs = new MutationObserver(schedule);
+    domObs.observe(document.body, { childList: true, subtree: true });
     window.addEventListener("popstate", schedule); // 戻る/進むでのページ切り替えにも反応
     window.addEventListener("focusout", schedule); // 入力欄から抜けたら、止めていた追従を再開する
     window.addEventListener("resize", () => {
