@@ -258,3 +258,13 @@ test("見えていない投稿の動画は再生が始まった瞬間に止め�
   assert.strictEqual(hidden.paused, true);
   assert.strictEqual(shown.paused, false);
 });
+
+test("拡張が無効化・更新されたあと：キーとホイールを止めず、印とクラスも外す（N-01）", () => {
+  const env = createEnv({ heights: [1500, 300] });
+  assert.strictEqual(env.wheel(100).prevented, true); // 生きている間は止める
+  env.kill(); // chrome.runtime が消える = 拡張の接続が切れた
+  assert.strictEqual(env.wheel(100).prevented, undefined);
+  assert.strictEqual(env.key("ArrowDown").prevented, undefined);
+  assert.strictEqual(env.classes.has("op-active"), false);
+  assert.deepStrictEqual(ids(env), []);
+});

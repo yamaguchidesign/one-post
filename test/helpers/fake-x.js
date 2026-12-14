@@ -107,6 +107,7 @@ const createEnv = ({ pathname = "/home", search = "", heights = [300, 300, 300],
     activeElement: body,
     querySelector: (s) => body.querySelector(s),
     querySelectorAll: (s) => body.querySelectorAll(s),
+    getElementById: () => null,
     createElement: (t) => new FakeEl(t),
     addEventListener: (t, fn) => { (listeners.document[t] ||= []).push(fn); },
   };
@@ -124,12 +125,12 @@ const createEnv = ({ pathname = "/home", search = "", heights = [300, 300, 300],
     window: win, document: doc, location: loc, performance: { now: () => 1e6 },
     URLSearchParams, Math, Set, Map, Array, Object, Number, Promise,
     HTMLMediaElement: MediaEl,
-    chrome: { i18n: { getMessage: () => "" } },
+    chrome: { runtime: { id: "test-ext" }, i18n: { getMessage: () => "" } },
     getComputedStyle: (el) => ({ position: "static", overflowY: "visible", backgroundColor: "rgb(0,0,0)", borderRightColor: "transparent", borderLeftColor: "transparent", ...(el && el.cs) }),
     requestAnimationFrame: (fn) => rafs.push(fn),
     setTimeout: (fn) => timers.push(fn),
-    MutationObserver: class { observe() {} },
-    ResizeObserver: class { observe() {} unobserve() {} },
+    MutationObserver: class { observe() {} disconnect() {} },
+    ResizeObserver: class { observe() {} unobserve() {} disconnect() {} },
   });
   vm.runInContext(SRC, ctx, { filename: "content.js" });
 
@@ -149,7 +150,9 @@ const createEnv = ({ pathname = "/home", search = "", heights = [300, 300, 300],
   const addPost = (h) => { const a = makePost(h, posts.length); relayout(); return a; };
   const focused = () => posts.filter((a) => a.parentElement.hasAttribute("data-op-focus"));
 
-  return { st, classes, posts, body, col, doc, key, wheel, navigate, addPost, relayout, timers, runTimers, flushRaf, focused, FakeEl, fire };
+  const kill = () => { ctx.chrome.runtime = undefined; };
+
+  return { kill, ctx, st, classes, posts, body, col, doc, key, wheel, navigate, addPost, relayout, timers, runTimers, flushRaf, focused, FakeEl, fire };
 };
 
 module.exports = { createEnv, FakeEl, MediaEl };
